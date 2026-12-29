@@ -1,13 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="description" content="Svelte demo app" />
-		<link rel="icon" href="%svelte.assets%/favicon.png" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		%svelte.head%
-	</head>
-	<body>
-		<div>%svelte.body%</div>
-	</body>
+<!doctype html>
+<html lang="es" data-theme="%sveltekit.theme%">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var match = document.cookie.split("; ").find(function (item) {
+            return item.indexOf("sveltekit_prefs=") === 0;
+          });
+          var theme = "sistema";
+          if (match) {
+            var raw = decodeURIComponent(match.slice("sveltekit_prefs=".length));
+            var prefs = JSON.parse(raw);
+            if (prefs && (prefs.theme === "claro" || prefs.theme === "oscuro")) {
+              theme = prefs.theme;
+            }
+          }
+          var resolved =
+            theme === "sistema"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "oscuro"
+                : "claro"
+              : theme;
+          document.documentElement.dataset.theme = resolved;
+        } catch (error) {
+          document.documentElement.dataset.theme = "claro";
+        }
+      })();
+    </script>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
 </html>
